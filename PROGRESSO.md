@@ -1,4 +1,4 @@
-﻿# Progresso
+# Progresso
 
 ## 28/11/2026 — Inicialização
 
@@ -37,10 +37,37 @@ Para Git e GitHub, a pasta Biblioteca/ concentra o código e os testes. Quando o
 - Criados README.md e .gitignore. Planejado o uso do repositório público já criado por João Pedro, com TrabalhoFinalOO como raiz local, branches individuais e revisão por pull request. A eventual mudança para privado será discutida pelo grupo.
 - Git verificado. A vinculação ao remoto existente e a publicação aguardam autorização expressa. Os oito arquivos Python continuam vazios.
 
-**Estado atual:** Etapa 05 e início do desenvolvimento paralelo aguardam autorização expressa.
+Na preparação para colaboração, a implementação ainda aguardava autorização expressa.
 
 ## 28/11/2026 — Integração com GitHub
 
 - Git inicializado em TrabalhoFinalOO, com main como branch inicial e origin em https://github.com/Jpedromar9/Trabalho-Final-Orienta-o-Objetos-.
-- A consulta às referências falhou na conexão de rede e o fetch recebeu acesso negado ao tentar abrir .git/FETCH_HEAD. A integração do histórico, o commit inicial e a publicação das branches seguem pendentes.
+- A consulta às referências falhou na conexão de rede e o fetch recebeu acesso negado ao tentar abrir .git/FETCH_HEAD. O procedimento foi retomado manualmente no PowerShell.
 - A lista local contém apenas os 15 caminhos autorizados para publicação. Fontes/ e USO_DE_IA.md foram confirmados como ignorados. Os oito arquivos Python estão vazios.
+
+- Integração inicial concluída no PowerShell. O commit 345c738 preserva a base remota 6e845bf. As referências da main e das três branches individuais foram registradas em origin.
+
+## 28/11/2026 — Desenvolvimento paralelo de João Gabriel
+
+| Etapas | Entrega desta frente | Validação ou dependência |
+|---|---|---|
+| 10, 12 e 13 | Classe Biblioteca, leitura e agrupamento de TXT em objetos. | Validados isoladamente, inclusive registros inválidos, duplicatas e carga incompleta. |
+| 11 | Contrato provisório dos TXT aplicado à leitura e à persistência. | Dados de teste usados apenas em diretório descartável. TXT definitivos aguardam os exemplos oficiais. |
+| 14 e 15 | Coordenação do login com entrar() e contratos disponíveis para ambos os menus. | Delegação e perfis verificados com objetos simulados. A interação e os menus são de João Pedro. |
+| 16 | Consulta de livros e de empréstimos com permissões por perfil e instância. | Ordenação, associação por identidade e restrições verificadas isoladamente. A saída no console depende dos menus e das representações de Livro e Emprestimo. |
+| 17 | Renovação autorizada e gravação de renovacoes.txt antes de atualizar a memória. | Verificados bloqueios, recarga, preservação de outros contadores e falha simulada de substituição com memória e arquivo intactos. |
+| 18 | textoSobre() centraliza a identidade, a história e as funções aprovadas. | Texto conferido. A opção de menu é da frente de João Pedro. |
+| 19 | Tratamento de arquivos, linhas inválidas e recusas de consulta e renovação. | Compilação e assinaturas verificadas, além das checagens isoladas. Revisão ponta a ponta pendente. |
+
+A implementação usa UTF-8 e também aceita o marcador BOM na leitura. Mantém a data no formato DD/MM/AAAA e a senha como texto, com preservação de valores como 001. Os contratos públicos de MODELAGEM.md foram mantidos.
+
+### Cenários para a suíte de integração do Otávio
+
+- Inicializar com os três TXT obrigatórios, sem renovacoes.txt. Cobrir arquivo obrigatório ausente, UTF-8 inválido e recarga após falha sem estado parcial.
+- Carregar linhas válidas intercaladas com campos incorretos, tipos desconhecidos, códigos e logins duplicados, referências inexistentes e datas inválidas. Verificar mensagens com arquivo, linha e motivo.
+- Agrupar pelo código do empréstimo, reutilizar os objetos carregados, rejeitar titular ou data divergente, livro repetido e quarto livro. Conferir que o registro válido anterior é preservado.
+- Confirmar login válido e inválido, despacho do menu de cada perfil, consulta restrita ao cliente e consulta geral do bibliotecário. Recusar instâncias não registradas, renovação de empréstimo alheio e códigos inexistentes.
+- Conferir prazo, multa no vencimento e depois dele, duas renovações, bloqueio da terceira e do atraso. Verificar nova execução, preservação de emprestimos.txt, restauração dos demais contadores e falha de escrita sem alteração de memória ou disco.
+- Conferir Sobre, saída do programa e diagnóstico de opção inválida nos menus.
+
+**Estado atual:** frente de João Gabriel implementada e validada isoladamente. As classes dos demais integrantes e a execução da suíte integrada continuam pendentes. As alterações estão na árvore de trabalho de dev/joao-gabriel e aguardam autorização para commit, publicação e integração.

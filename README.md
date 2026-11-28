@@ -26,4 +26,4 @@ A pasta TrabalhoFinalOO será a raiz local do projeto. O grupo usará o reposit�
 
 ## Estado atual
 
-Etapas 01 a 04 concluídas e preparação para colaboração documentada. Os oito arquivos Python estão vazios. Git local inicializado na raiz e origin configurado para o repositório existente. A consulta ao histórico remoto e a publicação estão pendentes. Implementação, Rich, logomarcas e apresentação seguem pendentes.
+Etapas 01 a 04 concluídas. A estrutura e a modelagem iniciais foram publicadas na main e nas três branches individuais no commit 345c738, com o histórico remoto preservado. O desenvolvimento paralelo foi autorizado para a frente de João Gabriel. Sua classe Biblioteca já implementa carregamento, agrupamento, autenticação coordenada, consultas, permissões, renovação e texto Sobre. A validação isolada com objetos simulados foi concluída. A execução completa depende das classes dos demais integrantes e da conferência do formato dos TXT oficiais.
