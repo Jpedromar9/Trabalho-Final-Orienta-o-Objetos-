@@ -80,7 +80,7 @@ Carrega e coordena as coleções, autentica, autoriza consultas e renovações e
 
 main.py importa Biblioteca. Biblioteca importa os perfis, Livro e Emprestimo. Cliente e Bibliotecario importam Usuario. Emprestimo depende de Cliente e Livro. Nos módulos de perfis, o parâmetro biblioteca é recebido como objeto. Se for anotado, usar referência textual para o tipo Biblioteca, sem importá-la em tempo de execução. As duas formas de consulta são contratos distintos e o despacho do menu é uma única chamada. Essas escolhas mantêm o padrão dos imports dos ZIPs e evitam o ciclo Biblioteca → Cliente → Biblioteca.
 
-Formato provisório em UTF-8, registros sem cabeçalho e ponto e vírgula como separador. O formato e o tipo dos códigos precisam ser conferidos com os TXT oficiais. Seguindo a Lista 2, os contratos usam int para códigos, sujeito a revisão se a grafia dos códigos oficiais for significativa. Datas em DD/MM/AAAA, convertidas com datetime.strptime. Login e senha permanecem str.
+A base demonstrativa do grupo usa UTF-8, registros sem cabeçalho, ponto e vírgula como separador e int para códigos, seguindo as referências de aula e a orientação verbal registrada em DECISOES.md. Datas em DD/MM/AAAA, convertidas com datetime.strptime. Login e senha permanecem str.
 
 | Arquivo | Campos em ordem | Carregamento |
 |---|---|---|

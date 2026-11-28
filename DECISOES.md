@@ -1,4 +1,4 @@
-﻿# Decisões e referências
+# Decisões e referências
 
 ## Etapa 01 — Empresa e produto
 
@@ -38,7 +38,7 @@ Os contratos, fluxos e UML preliminar estão em MODELAGEM.md. A modelagem concen
 
 ## Pendências
 
-- Localizar os TXT oficiais da biblioteca e conferir separador, cabeçalho e formato das datas. UTF-8, ponto e vírgula, ausência de cabeçalho e DD/MM/AAAA são convenções provisórias. Os TXT dos ZIPs são exemplos de aula.
+- Preparar a demonstração com a base produzida pelo grupo e rever as datas antes da apresentação. Segundo relato de João Gabriel, o professor orientou verbalmente que o grupo produza os próprios TXT conforme os projetos de aula e desenvolva o sistema com orientação a objetos. O enunciado escrito (p. 4) define a ordem dos campos, o agrupamento e a persistência. O grupo adotou UTF-8, ponto e vírgula, ausência de cabeçalho, códigos inteiros e datas DD/MM/AAAA. Os TXT dos ZIPs são referências didáticas.
 - Confirmar com o professor a divergência de pontuação relatada entre o plano de ensino (50) e o enunciado do trabalho (60). Usar a distribuição do enunciado como referência.
 - Produzir as duas logomarcas, adaptar a identidade visual ao console e detalhar a estratégia de venda para a turma e o professor.
 - Validar os contratos na implementação, preparar os testes, atualizar o UML preliminar e produzir a apresentação nas etapas correspondentes.

@@ -70,4 +70,12 @@ A implementação usa UTF-8 e também aceita o marcador BOM na leitura. Mantém 
 - Conferir prazo, multa no vencimento e depois dele, duas renovações, bloqueio da terceira e do atraso. Verificar nova execução, preservação de emprestimos.txt, restauração dos demais contadores e falha de escrita sem alteração de memória ou disco.
 - Conferir Sobre, saída do programa e diagnóstico de opção inválida nos menus.
 
-**Estado atual:** frente de João Gabriel implementada e validada isoladamente. As classes dos demais integrantes e a execução da suíte integrada continuam pendentes. As alterações estão na árvore de trabalho de dev/joao-gabriel e aguardam autorização para commit, publicação e integração.
+A frente de João Gabriel foi publicada em dev/joao-gabriel no commit bbc7f6e.
+
+## 28/11/2026 — Etapa 11 concluída
+
+- João Gabriel informou que, verbalmente, o professor orientou o grupo a produzir os próprios TXT conforme a metodologia de aula e a usar orientação a objetos. A decisão registra essa orientação como relato e mantém a estrutura escrita no enunciado.
+- Criados usuarios.txt (10 clientes e 2 bibliotecários), livros.txt (30 obras), emprestimos.txt (15 empréstimos em 30 linhas) e renovacoes.txt (vazio). Dados demonstrativos em UTF-8, sem cabeçalho, com ponto e vírgula, códigos inteiros e datas DD/MM/AAAA.
+- Validação independente confirmou quantidades, campos, unicidade, acentos, datas, perfis, integridade e limites de agrupamento. Biblioteca.py carregou a base sem avisos, com classes simuladas em memória. O teste confirmou 15 empréstimos na consulta geral e a preservação do zero inicial de uma senha.
+- João Pedro informou que concluiu sua implementação. A implementação de Otávio e a validação integrada seguem pendentes. Cobrir restauração de contadores com dados temporários em testes automatizados e reconferir as datas da demonstração.
+- Na revisão didática, avaliar yield, expressões regulares, uuid4(), Path, substituição por arquivo temporário e anotações de tipos mais avançadas. Priorizar clareza e aderência aos exemplos de aula, preservando requisitos e funcionamento.
