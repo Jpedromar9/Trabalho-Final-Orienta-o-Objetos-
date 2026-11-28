@@ -1,0 +1,51 @@
+# Materiais e registros internos
+/Fontes/
+/USO_DE_IA.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+
+# Configuracao local e temporarios
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+
+# Configuracoes sensiveis e credenciais
+.env
+.env.*
+!.env.example
+.envrc
+.pypirc
+.netrc
+credentials.*
+secrets.*
+config.local.*
+*.pem
+*.key
+*.pfx
+*.p12
+
