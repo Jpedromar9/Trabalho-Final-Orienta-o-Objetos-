@@ -88,3 +88,16 @@ A frente de João Gabriel foi publicada em dev/joao-gabriel no commit bbc7f6e.
 - A validação de formato usa strptime e comparação com DD/MM/AAAA. O leitor compartilhado reúne registros com append, e a consulta por cliente usa um for explícito. A lista mantém todos os registros do arquivo em memória durante a carga. Avisos de campos podem aparecer antes dos avisos de conteúdo.
 - A gravação temporária, uuid4, Path.replace e finally preservam o arquivo anterior diante de falha de escrita e tratam a limpeza. Path também resolve os TXT a partir da pasta do programa. Assinaturas públicas, validações de identidade e coleções foram preservadas.
 - Em Python 3.14.3, passaram oito testes de domínio executados diretamente e os 18 da suíte completa (13 originais e cinco regressões). Para a suíte completa, foi fornecido em memória um diretório descartável por teste de integração para lidar com a restrição de escrita do sandbox. As asserções foram executadas como estão no arquivo de testes. A carga demonstrativa também passou, com os quatro TXT intactos e renovacoes.txt vazio.
+
+## 29/11/2026 — Inovação visual no console
+
+- Base 15e924b na branch integracao. João Gabriel informou que a versão anterior passou em 18 testes diretamente no PowerShell com Python 3.14.3, em 0,128 s.
+- Rich aplicado ao login, aos menus, à tabela do acervo, aos painéis de empréstimos e Sobre e às mensagens de renovação. Interface concentra a apresentação. Autenticação, autorização, cálculos e persistência continuam nas classes originais.
+- A instalação independente pelo pip ficou bloqueada nesta sessão. A validação usou Rich 14.2.0 embutido no pip 25.3 do Python 3.14.3, somente em memória, e diretórios descartáveis para a suíte. Os 18 testes passaram sem alterações. As verificações complementares passaram em larguras de 24, 36, 42, 60 e 96 colunas, com acentos, textos longos e saída sem escapes em captura.
+- Verificados login válido e inválido, menus dos perfis, acervo e empréstimos, Sobre, cliente sem empréstimos e mensagens de erro e sucesso em uma renovação feita em cópia temporária. Os quatro TXT demonstrativos ficaram intactos. A instalação independente e a conferência visual direta no terminal do grupo ficam pendentes.
+
+## 29/11/2026 — Refinamento visual do console
+
+- João Gabriel informou a instalação independente de Rich 14.2.0 via requirements.txt e o resultado de 18 testes aprovados em 0,123 s, diretamente no PowerShell. Na primeira interface, conferiu visualmente identificação e login, menu do cliente, empréstimos, acervo e Sobre.
+- Interface.py passou a limitar larguras a 56 colunas no login, 60 no menu, 80 nos empréstimos, 88 no Sobre e 100 no acervo. O refinamento retirou fundos forçados, deu destaque aos cabeçalhos e números, separou história e equipe e acrescentou os estados Atrasado, Vence hoje e Em dia.
+- Na versão refinada, a execução direta da suíte neste ambiente foi bloqueada pela permissão da pasta temporária padrão. Os mesmos 18 testes passaram com Rich 14.2.0 instalado e pastas descartáveis fornecidas em memória. A captura validou os limites, os textos completos, as cores e a ausência de escapes ANSI com cores desativadas em 24, 36, 42, 60, 96, 120 e 180 colunas. Os TXT demonstrativos mantiveram os mesmos hashes e renovacoes.txt permaneceu vazio.

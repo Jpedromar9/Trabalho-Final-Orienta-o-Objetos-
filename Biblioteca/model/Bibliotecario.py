@@ -1,3 +1,4 @@
+from model.Interface import interface
 from model.Usuario import Usuario
 
 
@@ -7,8 +8,10 @@ class Bibliotecario(Usuario):
 
     def menu(self, biblioteca):
         while True:
-            print("\n1 - Visualizar Empréstimos\n2 - Visualizar Livros"
-                  "\n3 - Sobre\n4 - Sair")
+            interface.menu(
+                self.getNome(), "Bibliotecário",
+                "1 - Visualizar Empréstimos\n2 - Visualizar Livros\n3 - Sobre\n4 - Sair",
+            )
             opcao = input("Escolha uma opção: ").strip()
             if opcao == "1":
                 try:
@@ -16,12 +19,12 @@ class Bibliotecario(Usuario):
                     emprestimos = biblioteca.listarTodosEmprestimos(self)
                     self._exibirEmprestimos(emprestimos, True)
                 except ValueError as erro:
-                    print(f"Consulta recusada: {erro}")
+                    interface.mensagem(f"Consulta recusada: {erro}", "red")
             elif opcao == "2":
                 self._exibirLivros(biblioteca)
             elif opcao == "3":
-                print(biblioteca.textoSobre())
+                interface.sobre(biblioteca.textoSobre())
             elif opcao == "4":
                 return
             else:
-                print("Opção inválida.")
+                interface.mensagem("Opção inválida.", "yellow")

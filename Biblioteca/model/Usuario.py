@@ -1,6 +1,8 @@
 import abc
 from datetime import datetime
 
+from model.Interface import interface
+
 
 class Usuario(abc.ABC):
     def __init__(self, codigo, nome, login, senha):
@@ -35,16 +37,8 @@ class Usuario(abc.ABC):
         """Executa o menu do perfil até o usuário escolher Sair."""
 
     def _exibirEmprestimos(self, emprestimos, incluirCliente):
-        if not emprestimos:
-            print("Nenhum empréstimo encontrado.")
         # Todos os resumos da consulta usam a mesma data de referência.
-        dataAtual = datetime.now()
-        for emprestimo in emprestimos:
-            print(emprestimo.resumo(dataAtual, incluirCliente))
+        interface.emprestimos(emprestimos, datetime.now(), incluirCliente)
 
     def _exibirLivros(self, biblioteca):
-        livros = biblioteca.listarLivros()
-        if not livros:
-            print("Acervo vazio.")
-        for livro in livros:
-            print(livro)
+        interface.livros(biblioteca.listarLivros())

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from model.Biblioteca import Biblioteca
+from model.Interface import interface
 
 
 def principal():
@@ -9,15 +10,15 @@ def principal():
     try:
         biblioteca.carregarArquivos()
     except (OSError, UnicodeError) as erro:
-        print(f"Falha ao carregar os dados da biblioteca: {erro}")
+        interface.mensagem(f"Falha ao carregar os dados da biblioteca: {erro}", "red")
         return
 
-    print(f"=== {biblioteca} ===")
+    interface.login(str(biblioteca))
     login = input("Informe o login do usuário: ")
     senha = input("Informe a senha do usuário: ")
     usuario = biblioteca.entrar(login, senha)
     if usuario is None:
-        print("Acesso negado.")
+        interface.mensagem("Acesso negado.", "red")
         return
 
     # Cada perfil executa sua própria implementação de menu.

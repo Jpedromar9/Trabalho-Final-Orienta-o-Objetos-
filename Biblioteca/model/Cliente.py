@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from model.Interface import interface
 from model.Usuario import Usuario
 
 
@@ -9,39 +10,43 @@ class Cliente(Usuario):
 
     def menu(self, biblioteca):
         while True:
-            print("\n1 - Visualizar Empréstimos\n2 - Visualizar Livros"
-                  "\n3 - Renovar Empréstimo\n4 - Sobre\n5 - Sair")
+            interface.menu(
+                self.getNome(), "Cliente",
+                "1 - Visualizar Empréstimos\n2 - Visualizar Livros\n"
+                "3 - Renovar Empréstimo\n4 - Sobre\n5 - Sair",
+            )
             opcao = input("Escolha uma opção: ").strip()
             if opcao == "1":
                 try:
                     emprestimos = biblioteca.listarEmprestimosCliente(self)
                     self._exibirEmprestimos(emprestimos, False)
                 except ValueError as erro:
-                    print(f"Consulta recusada: {erro}")
+                    interface.mensagem(f"Consulta recusada: {erro}", "red")
             elif opcao == "2":
                 self._exibirLivros(biblioteca)
             elif opcao == "3":
                 self.__renovarEmprestimo(biblioteca)
             elif opcao == "4":
-                print(biblioteca.textoSobre())
+                interface.sobre(biblioteca.textoSobre())
             elif opcao == "5":
                 return
             else:
-                print("Opção inválida.")
+                interface.mensagem("Opção inválida.", "yellow")
 
     def __renovarEmprestimo(self, biblioteca):
+        interface.mensagem("Renovação de empréstimo", interface.CIANO)
         try:
             codigo = int(input("Código do empréstimo: "))
         except ValueError:
-            print("Código inválido. Informe um número inteiro.")
+            interface.mensagem("Código inválido. Informe um número inteiro.", "yellow")
             return
 
         # A Biblioteca devolve o novo vencimento após gravar a renovação.
         try:
             vencimento = biblioteca.renovarEmprestimo(self, codigo, datetime.now())
         except ValueError as erro:
-            print(f"Renovação recusada: {erro}")
+            interface.mensagem(f"Renovação recusada: {erro}", "red")
         except OSError as erro:
-            print(f"Falha ao gravar a renovação: {erro}")
+            interface.mensagem(f"Falha ao gravar a renovação: {erro}", "red")
         else:
-            print(f"Empréstimo renovado. Devolução até {vencimento:%d/%m/%Y}.")
+            interface.mensagem(f"Empréstimo renovado. Devolução até {vencimento:%d/%m/%Y}.", "green")
