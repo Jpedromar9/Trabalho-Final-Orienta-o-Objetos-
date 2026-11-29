@@ -86,6 +86,12 @@ class TesteEmprestimo(unittest.TestCase):
                 self.emprestimo.setRenovacoes(quantidade)
         self.assertEqual(self.emprestimo.getRenovacoes(), 0)
 
+    def testPrazoInicialForaDoIntervalo(self):
+        with self.assertRaisesRegex(ValueError, "Vencimento fora"):
+            Emprestimo(101, self.cliente, datetime(9999, 12, 18), self.livro)
+        valido = Emprestimo(102, self.cliente, datetime(9999, 12, 17), self.livro)
+        self.assertEqual(valido.dataDevolucao(), datetime(9999, 12, 31))
+
     def testResumo(self):
         texto = self.emprestimo.resumo(datetime(2026, 11, 20), True)
         for trecho in ("100", "Ana Teste", "Livro A", "01/11/2026", "15/11/2026", "R$ 7,50"):
@@ -182,6 +188,63 @@ class TesteIntegracaoBiblioteca(unittest.TestCase):
     def testArquivoObrigatorioAusente(self):
         (self.pasta / "livros.txt").unlink()
         with self.assertRaises(OSError):
+            self.biblioteca.carregarArquivos()
+        self.assertIsNone(self.biblioteca.entrar("ana", "0123"))
+        self.assertEqual(self.biblioteca.listarLivros(), [])
+
+    def testRenovacaoForaDoIntervaloPreservaDados(self):
+        self.gravar("emprestimos.txt", "100;1;10;16/12/9999\n101;2;20;01/11/2026\n")
+        self.gravar("renovacoes.txt", "101;1\n")
+        self.biblioteca.carregarArquivos()
+        ana = self.biblioteca.entrar("ana", "0123")
+        emprestimo = self.biblioteca.listarEmprestimosCliente(ana)[0]
+        caminho = self.pasta / "renovacoes.txt"
+        anterior = caminho.read_bytes()
+
+        with self.assertRaisesRegex(ValueError, "Vencimento fora"):
+            self.biblioteca.renovarEmprestimo(ana, 100, datetime(9999, 12, 16))
+
+        self.assertEqual(emprestimo.getRenovacoes(), 0)
+        self.assertEqual(emprestimo.dataDevolucao(), datetime(9999, 12, 30))
+        self.assertEqual(caminho.read_bytes(), anterior)
+        self.assertEqual(list(self.pasta.glob("*.tmp")), [])
+
+    def testContadorRestauradoForaDoIntervalo(self):
+        self.gravar("emprestimos.txt", "100;1;10;03/12/9999\n")
+        self.gravar("renovacoes.txt", "100;2\n100;1\n")
+        saida = StringIO()
+        with redirect_stdout(saida):
+            self.biblioteca.carregarArquivos()
+
+        ana = self.biblioteca.entrar("ana", "0123")
+        emprestimo = self.biblioteca.listarEmprestimosCliente(ana)[0]
+        self.assertEqual(emprestimo.getRenovacoes(), 1)
+        self.assertEqual(emprestimo.dataDevolucao(), datetime(9999, 12, 31))
+        self.assertIn("renovacoes.txt, linha 1 ignorada: Vencimento fora", saida.getvalue())
+
+    def testLeituraComDatasEFormatosInvalidos(self):
+        self.gravar(
+            "emprestimos.txt",
+            "100;1;10;29/02/2024\n\n101;1;20;29/02/2026\n102;1;20;1/11/2026\n"
+            "103;1;20;01/1/2026\n104;1;20;01/11/026\n105;1;20;2026-11-01\n"
+            "106;1;20;18/12/9999\n107;1;30;01/11/0001\n108;1\n",
+        )
+        saida = StringIO()
+        with redirect_stdout(saida):
+            self.biblioteca.carregarArquivos()
+
+        self.assertIsNone(self.biblioteca.entrar("ana", "123"))
+        ana = self.biblioteca.entrar("ana", "0123")
+        registros = self.biblioteca.listarEmprestimosCliente(ana)
+        self.assertEqual([e.getCodigo() for e in registros], [100, 107])
+        self.assertEqual(registros[0].getDataEmprestimo(), datetime(2024, 2, 29))
+        self.assertEqual(registros[1].getDataEmprestimo(), datetime(1, 11, 1))
+        for linha in (3, 4, 5, 6, 7, 8, 10):
+            self.assertIn(f"emprestimos.txt, linha {linha} ignorada", saida.getvalue())
+
+    def testLeituraDeRenovacoesIlegiveis(self):
+        (self.pasta / "renovacoes.txt").write_bytes(b"\xff")
+        with self.assertRaisesRegex(OSError, "renovacoes.txt"):
             self.biblioteca.carregarArquivos()
         self.assertIsNone(self.biblioteca.entrar("ana", "0123"))
         self.assertEqual(self.biblioteca.listarLivros(), [])

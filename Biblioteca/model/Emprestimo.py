@@ -25,6 +25,7 @@ class Emprestimo:
         self.__dataEmprestimo = datetime.combine(dataEmprestimo.date(), datetime.min.time())
         self.__livros = [primeiroLivro]
         self.__renovacoes = 0
+        self.__calcularVencimento(self.__renovacoes)
 
     def getCodigo(self) -> int:
         return self.__codigo
@@ -45,6 +46,7 @@ class Emprestimo:
     def setRenovacoes(self, quantidade: int) -> None:
         if type(quantidade) is not int or not 0 <= quantidade <= self.LIMITE_RENOVACOES:
             raise ValueError("Quantidade de renovações inválida.")
+        self.__calcularVencimento(quantidade)
         self.__renovacoes = quantidade
 
     def addLivro(self, livro: Livro) -> bool:
@@ -66,8 +68,14 @@ class Emprestimo:
         return False
 
     def dataDevolucao(self) -> datetime:
-        prazo = self.PRAZO_INICIAL_DIAS + self.__renovacoes * self.DIAS_POR_RENOVACAO
-        return self.__dataEmprestimo + timedelta(days=prazo)
+        return self.__calcularVencimento(self.__renovacoes)
+
+    def __calcularVencimento(self, quantidade: int) -> datetime:
+        prazo = self.PRAZO_INICIAL_DIAS + quantidade * self.DIAS_POR_RENOVACAO
+        try:
+            return self.__dataEmprestimo + timedelta(days=prazo)
+        except OverflowError as erro:
+            raise ValueError("Vencimento fora do intervalo de datas permitido.") from erro
 
     def diasAtraso(self, dataAtual: datetime) -> int:
         dias = (dataAtual.date() - self.dataDevolucao().date()).days
@@ -81,8 +89,10 @@ class Emprestimo:
             raise ValueError("Empréstimo atrasado não pode ser renovado.")
         if self.__renovacoes >= self.LIMITE_RENOVACOES:
             raise ValueError("Limite de renovações atingido.")
-        # A Biblioteca grava o novo contador antes de atualizar este objeto.
-        return self.__renovacoes + 1
+        quantidade = self.__renovacoes + 1
+        # Valida o vencimento candidato antes que a Biblioteca grave o contador.
+        self.__calcularVencimento(quantidade)
+        return quantidade
 
     def resumo(self, dataAtual: datetime, incluirCliente: bool) -> str:
         texto = f"Empréstimo: {self.__codigo}"

@@ -42,3 +42,8 @@ Os contratos, fluxos e UML preliminar estão em MODELAGEM.md. A modelagem concen
 - Confirmar com o professor a divergência de pontuação relatada entre o plano de ensino (50) e o enunciado do trabalho (60). Usar a distribuição do enunciado como referência.
 - Produzir as duas logomarcas, adaptar a identidade visual ao console e detalhar a estratégia de venda para a turma e o professor.
 - Validar os contratos na implementação, preparar os testes, atualizar o UML preliminar e produzir a apresentação nas etapas correspondentes.
+
+## Revisão didática da integração
+
+- A leitura usa strptime e comparação com a data padronizada para preservar o formato estrito e a validade de calendário. O leitor compartilhado usa lista e append por clareza. O consumo de memória cresce com o arquivo, e avisos estruturais podem aparecer antes dos avisos de conteúdo.
+- Emprestimo valida o vencimento antes de aceitar um contador inicial, restaurado ou candidato. Path, uuid4, arquivo temporário, substituição e finally foram mantidos para localizar os dados e preservar a gravação segura.

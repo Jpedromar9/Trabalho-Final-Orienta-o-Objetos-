@@ -26,7 +26,7 @@ A pasta TrabalhoFinalOO será a raiz local do projeto. O grupo usará o reposit�
 
 ## Estado atual
 
-Etapas 01 a 04 concluídas. A estrutura e a modelagem iniciais foram publicadas na main e nas três branches individuais no commit 345c738, com o histórico remoto preservado. O desenvolvimento paralelo foi autorizado para a frente de João Gabriel. Sua classe Biblioteca já implementa carregamento, agrupamento, autenticação coordenada, consultas, permissões, renovação e texto Sobre. A validação isolada com objetos simulados foi concluída. A frente de João Gabriel foi publicada em dev/joao-gabriel no commit bbc7f6e. João Pedro informou a conclusão de sua parte. A integração com as classes dos colegas e o teste do sistema completo seguem pendentes.
+Etapas 01 a 04 concluídas. A estrutura e a modelagem iniciais foram publicadas na main e nas três branches individuais no commit 345c738, com o histórico remoto preservado. O desenvolvimento paralelo foi autorizado para a frente de João Gabriel. Sua classe Biblioteca já implementa carregamento, agrupamento, autenticação coordenada, consultas, permissões, renovação e texto Sobre. A validação isolada com objetos simulados foi concluída. A frente de João Gabriel foi publicada em dev/joao-gabriel no commit bbc7f6e. As três implementações foram integradas localmente na branch integracao, com os merges f3c37b8 e 6f9528e. A suíte revisada aprovou 18 testes em Python 3.14.3, incluindo cinco regressões de datas e leitura. Os resultados e o ajuste de ambiente usado na execução estão em PROGRESSO.md.
 
 ## Base de demonstração
 

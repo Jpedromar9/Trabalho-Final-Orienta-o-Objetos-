@@ -1,4 +1,3 @@
-import re
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
@@ -65,11 +64,11 @@ class Biblioteca:
 
     def listarEmprestimosCliente(self, cliente: Cliente) -> list[Emprestimo]:
         self.__verificarUsuario(cliente, Cliente)
-        return [
-            emprestimo
-            for emprestimo in self.__emprestimosOrdenados()
-            if emprestimo.getCliente() is cliente
-        ]
+        emprestimosDoCliente = []
+        for emprestimo in self.__emprestimosOrdenados():
+            if emprestimo.getCliente() is cliente:
+                emprestimosDoCliente.append(emprestimo)
+        return emprestimosDoCliente
 
     def listarTodosEmprestimos(self, bibliotecario: Bibliotecario) -> list[Emprestimo]:
         self.__verificarUsuario(bibliotecario, Bibliotecario)
@@ -122,6 +121,7 @@ class Biblioteca:
         return None
 
     def __lerRegistros(self, nomeArquivo: str, totalCampos: int, opcional: bool = False):
+        registros = []
         caminho = self.__pastaDados / nomeArquivo
         try:
             with open(caminho, encoding="utf-8-sig") as arquivo:
@@ -133,12 +133,14 @@ class Biblioteca:
                     if len(campos) != totalCampos or not all(campo.strip() for campo in campos):
                         print(f"{nomeArquivo}, linha {numeroLinha} ignorada: campos inválidos ou incompletos.")
                         continue
-                    yield numeroLinha, campos
+                    registros.append((numeroLinha, campos))
         except FileNotFoundError:
             if not opcional:
                 raise
         except UnicodeError as erro:
             raise OSError(f"Não foi possível ler {nomeArquivo}: o arquivo precisa estar em UTF-8.") from erro
+
+        return registros
 
     def __carregarUsuarios(self) -> None:
         nomeArquivo = self.ARQUIVO_USUARIOS
@@ -183,9 +185,13 @@ class Biblioteca:
                     raise ValueError("livro inexistente")
 
                 dataTexto = dataTexto.strip()
-                if not re.fullmatch(r"[0-9]{2}/[0-9]{2}/[0-9]{4}", dataTexto):
-                    raise ValueError("data fora do formato DD/MM/AAAA")
                 dataEmprestimo = datetime.strptime(dataTexto, self.FORMATO_DATA)
+                # strptime aceita dia e mês sem zero. A comparação exige DD/MM/AAAA.
+                dataPadronizada = (
+                    f"{dataEmprestimo.day:02d}/{dataEmprestimo.month:02d}/{dataEmprestimo.year:04d}"
+                )
+                if dataTexto != dataPadronizada:
+                    raise ValueError("data fora do formato DD/MM/AAAA")
 
                 # A primeira linha cria o objeto. As demais completam a mesma lista de livros.
                 emprestimo = self.__emprestimos.get(codigo)
