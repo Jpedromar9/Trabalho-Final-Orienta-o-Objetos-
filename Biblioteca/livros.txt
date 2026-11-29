@@ -1,0 +1,30 @@
+1;Dom Casmurro;Machado de Assis
+2;Memórias Póstumas de Brás Cubas;Machado de Assis
+3;O Cortiço;Aluísio Azevedo
+4;Triste Fim de Policarpo Quaresma;Lima Barreto
+5;Vidas Secas;Graciliano Ramos
+6;A Hora da Estrela;Clarice Lispector
+7;Capitães da Areia;Jorge Amado
+8;Quarto de Despejo;Carolina Maria de Jesus
+9;O Hobbit;J. R. R. Tolkien
+10;1984;George Orwell
+11;Orgulho e Preconceito;Jane Austen
+12;Frankenstein;Mary Shelley
+13;O Pequeno Príncipe;Antoine de Saint-Exupéry
+14;Crime e Castigo;Fiódor Dostoiévski
+15;Cem Anos de Solidão;Gabriel García Márquez
+16;A Metamorfose;Franz Kafka
+17;Python Crash Course;Eric Matthes
+18;Automate the Boring Stuff with Python;Al Sweigart
+19;Object-Oriented Python;Irv Kalb
+20;Introduction to Algorithms;Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest e Clifford Stein
+21;Clean Code;Robert C. Martin
+22;Refactoring: Improving the Design of Existing Code;Martin Fowler
+23;Design Patterns: Elements of Reusable Object-Oriented Software;Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides
+24;The Mythical Man-Month;Frederick P. Brooks Jr.
+25;Software Engineering;Ian Sommerville
+26;Uma Breve História do Tempo;Stephen Hawking
+27;Cosmos;Carl Sagan
+28;A Origem das Espécies;Charles Darwin
+29;O Gene Egoísta;Richard Dawkins
+30;Sapiens: Uma Breve História da Humanidade;Yuval Noah Harari

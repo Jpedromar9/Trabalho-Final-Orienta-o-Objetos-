@@ -1,0 +1,12 @@
+1;Lia Montebrisa;Cliente;cliente1;0042
+2;Caio Ventoluz;Cliente;cliente2;demo2
+3;Nina Valeclaro;Cliente;cliente3;demo3
+4;Davi Pinhaluz;Cliente;cliente4;demo4
+5;Iara Solnascente;Cliente;cliente5;demo5
+6;Ravi Campoleste;Cliente;cliente6;demo6
+7;Cora Rioverde;Cliente;cliente7;demo7
+8;Theo Nuvemalta;Cliente;cliente8;demo8
+9;Mila Marazul;Cliente;cliente9;demo9
+10;Noé Pedralume;Cliente;cliente10;demo10
+11;Eva Bosqueluz;Bibliotecario;biblio1;demo11
+12;Léo Pradoazul;Bibliotecario;biblio2;demo12
