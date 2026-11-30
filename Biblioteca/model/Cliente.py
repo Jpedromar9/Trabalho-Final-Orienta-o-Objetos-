@@ -36,7 +36,6 @@ class Cliente(Usuario):
             print("Código inválido. Informe um número inteiro.")
             return
 
-        # A Biblioteca devolve o novo vencimento após gravar a renovação.
         try:
             vencimento = biblioteca.renovarEmprestimo(self, codigo, datetime.now())
         except ValueError as erro:

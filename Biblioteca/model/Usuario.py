@@ -24,7 +24,6 @@ class Usuario(abc.ABC):
         self.__nome = nome
 
     def autenticar(self, login, senha):
-        # A comparação textual preserva maiúsculas e zeros à esquerda.
         return self.__login == login and self.__senha == senha
 
     def __str__(self):
@@ -37,7 +36,6 @@ class Usuario(abc.ABC):
     def _exibirEmprestimos(self, emprestimos, incluirCliente):
         if not emprestimos:
             print("Nenhum empréstimo encontrado.")
-        # Todos os resumos da consulta usam a mesma data de referência.
         dataAtual = datetime.now()
         for emprestimo in emprestimos:
             print(emprestimo.resumo(dataAtual, incluirCliente))
