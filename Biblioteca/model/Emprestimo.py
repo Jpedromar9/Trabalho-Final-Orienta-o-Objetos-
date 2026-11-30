@@ -37,7 +37,6 @@ class Emprestimo:
         return self.__dataEmprestimo
 
     def getLivros(self) -> list[Livro]:
-        # A cópia protege a lista interna contra alterações externas.
         return self.__livros.copy()
 
     def getRenovacoes(self) -> int:
@@ -90,7 +89,6 @@ class Emprestimo:
         if self.__renovacoes >= self.LIMITE_RENOVACOES:
             raise ValueError("Limite de renovações atingido.")
         quantidade = self.__renovacoes + 1
-        # Valida o vencimento candidato antes que a Biblioteca grave o contador.
         self.__calcularVencimento(quantidade)
         return quantidade
 

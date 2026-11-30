@@ -26,7 +26,6 @@ class Usuario(abc.ABC):
         self.__nome = nome
 
     def autenticar(self, login, senha):
-        # A comparação textual preserva maiúsculas e zeros à esquerda.
         return self.__login == login and self.__senha == senha
 
     def __str__(self):
@@ -37,7 +36,6 @@ class Usuario(abc.ABC):
         """Executa o menu do perfil até o usuário escolher Sair."""
 
     def _exibirEmprestimos(self, emprestimos, incluirCliente):
-        # Todos os resumos da consulta usam a mesma data de referência.
         interface.emprestimos(emprestimos, datetime.now(), incluirCliente)
 
     def _exibirLivros(self, biblioteca):
