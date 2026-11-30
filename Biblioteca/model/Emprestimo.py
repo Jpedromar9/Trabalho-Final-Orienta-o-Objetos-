@@ -21,7 +21,6 @@ class Emprestimo:
             raise ValueError("Data do empréstimo inválida.")
         self.__codigo = codigo
         self.__cliente = cliente
-        # Os prazos são contados por dia de calendário, sem horário.
         self.__dataEmprestimo = datetime.combine(dataEmprestimo.date(), datetime.min.time())
         self.__livros = [primeiroLivro]
         self.__renovacoes = 0
@@ -36,7 +35,6 @@ class Emprestimo:
         return self.__dataEmprestimo
 
     def getLivros(self) -> list[Livro]:
-        # A cópia protege a lista interna contra alterações externas.
         return self.__livros.copy()
 
     def getRenovacoes(self) -> int:
@@ -81,7 +79,6 @@ class Emprestimo:
             raise ValueError("Empréstimo atrasado não pode ser renovado.")
         if self.__renovacoes >= self.LIMITE_RENOVACOES:
             raise ValueError("Limite de renovações atingido.")
-        # A Biblioteca grava o novo contador antes de atualizar este objeto.
         return self.__renovacoes + 1
 
     def resumo(self, dataAtual: datetime, incluirCliente: bool) -> str:
