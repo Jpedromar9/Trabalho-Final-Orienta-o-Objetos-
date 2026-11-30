@@ -21,7 +21,6 @@ class Emprestimo:
             raise ValueError("Data do empréstimo inválida.")
         self.__codigo = codigo
         self.__cliente = cliente
-        # Os prazos são contados por dia de calendário, sem horário.
         self.__dataEmprestimo = datetime.combine(dataEmprestimo.date(), datetime.min.time())
         self.__livros = [primeiroLivro]
         self.__renovacoes = 0

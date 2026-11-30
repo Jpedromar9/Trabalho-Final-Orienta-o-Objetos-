@@ -81,7 +81,6 @@ class Biblioteca:
             raise ValueError("Empréstimo indisponível para este cliente.")
 
         quantidade = emprestimo.proximaRenovacao(dataAtual)
-        # O contador em memória só muda depois de confirmar a gravação.
         self.__gravarRenovacoes(codigo, quantidade)
         emprestimo.setRenovacoes(quantidade)
         return emprestimo.dataDevolucao()
@@ -185,7 +184,6 @@ class Biblioteca:
 
                 dataTexto = dataTexto.strip()
                 dataEmprestimo = datetime.strptime(dataTexto, self.FORMATO_DATA)
-                # strptime aceita dia e mês sem zero. A comparação exige DD/MM/AAAA.
                 dataPadronizada = (
                     f"{dataEmprestimo.day:02d}/{dataEmprestimo.month:02d}/{dataEmprestimo.year:04d}"
                 )
