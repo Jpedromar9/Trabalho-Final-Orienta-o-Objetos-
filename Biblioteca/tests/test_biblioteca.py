@@ -118,7 +118,6 @@ class TesteIntegracaoBiblioteca(unittest.TestCase):
         self.bibliotecario = self.biblioteca.entrar("carlos", "4321")
 
     def gravar(self, nome, conteudo):
-        # Todos os dados são fictícios; não altera os TXT da demonstração.
         with open(self.pasta / nome, "w", encoding="utf-8") as arquivo:
             arquivo.write(conteudo)
 

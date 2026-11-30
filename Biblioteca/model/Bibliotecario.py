@@ -15,7 +15,6 @@ class Bibliotecario(Usuario):
             opcao = input("Escolha uma opção: ").strip()
             if opcao == "1":
                 try:
-                    # A consulta geral identifica o titular em cada resumo.
                     emprestimos = biblioteca.listarTodosEmprestimos(self)
                     self._exibirEmprestimos(emprestimos, True)
                 except ValueError as erro:

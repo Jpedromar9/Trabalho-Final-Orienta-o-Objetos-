@@ -81,7 +81,6 @@ class Biblioteca:
             raise ValueError("Empréstimo indisponível para este cliente.")
 
         quantidade = emprestimo.proximaRenovacao(dataAtual)
-        # O contador em memória só muda depois de confirmar a gravação.
         self.__gravarRenovacoes(codigo, quantidade)
         emprestimo.setRenovacoes(quantidade)
         return emprestimo.dataDevolucao()
@@ -153,7 +152,6 @@ class Biblioteca:
                 if classeUsuario is None:
                     raise ValueError("tipo de usuário desconhecido")
 
-                # Login e senha continuam texto, inclusive quando começam com zero.
                 usuario = classeUsuario(codigo, nome.strip(), login.strip(), senha)
                 if not self.addUsuario(usuario):
                     raise ValueError("código de usuário ou login duplicado")
@@ -186,14 +184,12 @@ class Biblioteca:
 
                 dataTexto = dataTexto.strip()
                 dataEmprestimo = datetime.strptime(dataTexto, self.FORMATO_DATA)
-                # strptime aceita dia e mês sem zero. A comparação exige DD/MM/AAAA.
                 dataPadronizada = (
                     f"{dataEmprestimo.day:02d}/{dataEmprestimo.month:02d}/{dataEmprestimo.year:04d}"
                 )
                 if dataTexto != dataPadronizada:
                     raise ValueError("data fora do formato DD/MM/AAAA")
 
-                # A primeira linha cria o objeto. As demais completam a mesma lista de livros.
                 emprestimo = self.__emprestimos.get(codigo)
                 if emprestimo is None:
                     self.__emprestimos[codigo] = Emprestimo(codigo, cliente, dataEmprestimo, livro)
@@ -234,7 +230,6 @@ class Biblioteca:
         temporario = destino.with_name(f"{destino.name}.{uuid4().hex}.tmp")
         criado = False
         try:
-            # O temporário fica na mesma pasta para substituir o TXT em uma única operação.
             with open(temporario, "x", encoding="utf-8") as arquivo:
                 criado = True
                 for chave in sorted(self.__emprestimos):
@@ -248,5 +243,4 @@ class Biblioteca:
                 try:
                     temporario.unlink()
                 except OSError:
-                    # Se a limpeza falhar, o chamador ainda recebe o erro original de gravação.
                     pass

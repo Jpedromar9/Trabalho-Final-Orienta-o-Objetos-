@@ -5,7 +5,6 @@ from model.Interface import interface
 
 
 def principal():
-    # Os TXT ficam ao lado deste arquivo, inclusive ao iniciar por outra pasta.
     biblioteca = Biblioteca(Path(__file__).resolve().parent)
     try:
         biblioteca.carregarArquivos()
@@ -21,7 +20,6 @@ def principal():
         interface.mensagem("Acesso negado.", "red")
         return
 
-    # Cada perfil executa sua própria implementação de menu.
     usuario.menu(biblioteca)
 
 
