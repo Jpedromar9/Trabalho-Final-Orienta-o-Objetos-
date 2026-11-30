@@ -82,7 +82,6 @@ class Interface:
             style=self.BRANCO_GELO,
             header_style=f"bold {self.TITULO}",
         )
-        # Em largura reduzida, empilha os campos para dar espaço aos títulos.
         if largura < 42:
             tabela.add_column("Código / Título / Autor", overflow="fold")
             tabela.show_lines = True
